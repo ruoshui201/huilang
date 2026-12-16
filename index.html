@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+  <title>回廊</title>
+
+  <meta name="theme-color" content="#f2f2f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="回廊">
+  <meta name="apple-mobile-web-app-status-bar-style"
+    content="default">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<div id="pages">
+  <section class="page"><div class="inner" id="p0"></div></section>
+  <section class="page"><div class="inner" id="p1"></div></section>
+  <section class="page"><div class="inner" id="p2"></div></section>
+  <section class="page"><div class="inner" id="p3"></div></section>
+  <section class="page"><div class="inner" id="p4"></div></section>
+</div>
+
+<button id="aiButton">AI</button>
+
+<div id="bottom">
+  <div id="dots"></div>
+  <nav id="dock"><div id="glow"></div></nav>
+</div>
+
+<div id="map">
+  <svg id="board" xmlns="http://www.w3.org/2000/svg">
+    <g id="world"></g>
+  </svg>
+  <button id="exitMap">‹</button>
+  <button id="mapAI" onclick="chat()">AI</button>
+</div>
+
+<div id="detail">
+  <div id="detailBody"></div>
+</div>
+
+<div id="chatLayer">
+  <div id="chatBox">
+    <div class="flex between">
+      <h2>AI</h2>
+      <div class="flex">
+        <button onclick="$('chatBox').classList.toggle('fullscreen')"
+          style="font-size:23px">⛶</button>
+        <button onclick="closeChat()"
+          style="font-size:27px">×</button>
+      </div>
+    </div>
+    <div id="chatContext" class="muted"></div>
+    <div id="messages"></div>
+    <form class="chatinput" id="chatForm">
+      <input id="chatText"
+        placeholder="输入消息……" autocomplete="off">
+      <button>↑</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="./data.js"></script>
+<script src="./storage.js"></script>
+<script src="./app.js"></script>
+<script src="./map.js"></script>
+<script src="./ai.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .catch(console.error);
+  });
+}
+</script>
+
+</body>
+</html>
